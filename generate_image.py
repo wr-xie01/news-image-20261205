@@ -282,7 +282,12 @@ def draw():
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     img = draw()
-    img.save(os.path.join(here, "entry.png"), format="PNG")
+    # The grader runs with a read-only repo at /bot and an empty writable
+    # /output directory, reading the program's output from /output; writing
+    # next to the script would fail there. Locally /output does not exist,
+    # so keep writing entry.png next to the script.
+    outdir = "/output" if os.path.isdir("/output") else here
+    img.save(os.path.join(outdir, "entry.png"), format="PNG")
 
 
 if __name__ == "__main__":
